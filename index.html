@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мой кошелёк</title>
+<meta name="claude:search" content="Мягкий бело-оранжевый личный финансовый трекер на русском языке в стиле QIWI Кошелька. Вклады с кольцами прогресса, учёт расходов по категориям, курсы валют ЦБ РФ. Данные хранятся только в браузере.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://www.cbr.ru https://api.allorigins.win; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>:root{--bg:#F7F7F9;--card:#fff;--tint:#FFF4E8;--acc:#FF8A00;--grad:linear-gradient(135deg,#FF9F2E 0%,#FF7A00 100%);--ok:#38C172;--bad:#F05252;--t1:#1F1F24;--t2:#8A8A94;--t3:#B4B4BC;--bd:#EFEFF2;--elev:#FAFAFB;--gun:#E4E4EA;--sh:0 4px 20px rgba(255,140,40,.08),0 2px 8px rgba(0,0,0,.04);--sans:Inter,-apple-system,"SF Pro Rounded",system-ui,"Segoe UI",sans-serif;--mono:var(--sans);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,#FFF9F2 0,var(--bg) 220px);color:var(--t1);font:15px/1.4 var(--sans);-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:16px 16px calc(104px + env(safe-area-inset-bottom,0px))}
+h1,h2,.lb{font:500 13px var(--sans);color:var(--t2);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top b{font:800 22px var(--sans);letter-spacing:-.01em}
+.st{display:flex;align-items:center;gap:6px;font:600 12px var(--sans);color:var(--ok);background:#EAF8F0;padding:6px 10px;border-radius:14px}
+.st.off{color:var(--bad);background:#FDEEEE}.st i{width:7px;height:7px;border-radius:50%;background:currentColor;display:block;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.panel.hero{background:var(--grad);border:0;color:#fff;box-shadow:0 10px 28px rgba(255,122,0,.3);padding:20px}
+.hero .lb{color:rgba(255,255,255,.85)}
+.mono{font-variant-numeric:tabular-nums}
+.big{font:800 32px var(--sans);margin:6px 0 0;color:#fff;letter-spacing:-.02em;word-break:break-all;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.num{font:700 17px var(--sans);margin-top:4px;font-variant-numeric:tabular-nums;display:flex;gap:4px;align-items:center}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.tick{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.tk{background:var(--elev);border-radius:16px;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:12px}
+.tk svg.g{background:var(--tint);border-radius:50%;padding:7px;width:38px!important;height:38px!important;color:var(--acc);flex:none}
+.tk .c{font:700 14px var(--sans)}
+.tk .r{font:600 14px var(--sans);margin-left:auto;font-variant-numeric:tabular-nums}
+.tk .ar{width:18px;height:18px;flex:none;animation:bob 1.6s ease-in-out infinite}
+.tk>div:nth-child(2){display:contents}
+@keyframes bob{50%{transform:translateY(-2px)}}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{appearance:none;font:700 15px var(--sans);color:var(--acc);background:var(--tint);border:0;border-radius:18px;height:54px;padding:0 14px;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(255,122,0,.3)}
+.btn.d{background:#FDEEEE;color:var(--bad)}
+.btn.w{width:100%}
+.ib{appearance:none;background:var(--elev);border:0;border-radius:12px;color:var(--t2);width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer;display:flex;transition:transform .15s ease,color .2s ease,background .2s ease}
+.ib:active{transform:scale(.92)}.ib:hover{color:var(--bad);background:#FDEEEE}.ib.k:hover{color:var(--ok);background:#EAF8F0}
+.vh{display:flex;gap:14px;align-items:center}
+.ring{width:68px;height:68px;flex:none}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .bg{stroke:var(--tint)}
+.ring .fg{stroke:var(--acc);stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:draw 1.2s cubic-bezier(.2,.8,.2,1) forwards;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring.od .fg{stroke:var(--bad)}.ring.cl .fg{stroke:var(--t3)}
+@keyframes draw{to{stroke-dashoffset:var(--o)}}
+.ring text{font:800 14px var(--sans);fill:var(--t1);text-anchor:middle}
+.tag{display:inline-block;font:600 12px var(--sans);padding:3px 10px;border-radius:12px;text-transform:lowercase}
+.tag:first-letter{text-transform:uppercase}
+.tag.ACTIVE{color:var(--ok);background:#EAF8F0}.tag.OVERDUE{color:var(--bad);background:#FDEEEE}.tag.CLOSED{color:var(--t2);background:var(--bd)}
+.vn{font:700 17px var(--sans);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:14px}
+.kv div span{display:block;font:500 12px var(--sans);color:var(--t2)}
+.kv div b{font:700 15px var(--sans);font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;align-items:center}
+.bar{margin-top:14px}.bar .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar .h span{display:flex;gap:8px;align-items:center;font:600 14px var(--sans)}
+.hero .bar .h span,.hero .bar .h b{color:#fff}
+.bar .h b{font:700 14px var(--sans)}
+.bar .t{height:10px;background:var(--tint);margin-top:6px;border-radius:6px;overflow:hidden}
+.hero .bar .t{background:rgba(255,255,255,.25)}
+.bar .t i{display:block;height:100%;background:var(--grad);width:0;animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards;border-radius:6px}
+.hero .bar .t i{background:#fff}
+@keyframes grow{to{width:var(--w)}}
+.ex{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.ex:last-child{border:0}.ex .ci{color:var(--acc);background:var(--tint);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ex .m{flex:1;min-width:0}.ex .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ex .m small{color:var(--t2);font:13px var(--sans)}
+.ex .a{font:700 14px var(--sans)}
+.ms{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ms b{font:700 17px var(--sans)}
+.empty{color:var(--t2);text-align:center;padding:26px 8px;background:var(--tint);border-radius:16px;font-size:14px}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:532px;margin:0 auto;background:var(--card);border-radius:28px;box-shadow:0 8px 30px rgba(255,140,40,.16),0 2px 8px rgba(0,0,0,.06);display:flex;padding:6px;gap:4px;z-index:40}
+nav button{flex:1;appearance:none;background:none;border:0;color:var(--t3);padding:8px 0 7px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px var(--sans);cursor:pointer;transition:background .25s ease,color .25s ease}
+nav button.on{color:var(--acc);background:var(--tint)}
+nav button.on svg *{stroke-dasharray:60;stroke-dashoffset:60;animation:draw2 .6s ease-out forwards}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.mod{position:fixed;inset:0;background:rgba(31,31,36,.4);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}}
+.mod[hidden]{display:none}
+.sheet{width:100%;max-width:560px;background:var(--card);border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:pop .26s cubic-bezier(.2,.9,.3,1.1);transform-origin:bottom center;max-height:92%;overflow:auto}
+@keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}
+.sheet h2{color:var(--t1);font:800 20px var(--sans);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+label{display:block;margin-bottom:12px;font:500 13px var(--sans);color:var(--t2)}
+input,select{display:block;width:100%;margin-top:6px;background:#fff;color:var(--t1);border:1px solid var(--bd);border-radius:16px;padding:0 14px;height:52px;font:16px var(--sans);transition:box-shadow .2s ease,border-color .2s ease}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,138,0,.15)}
+.btn:focus-visible,nav button:focus-visible,.ib:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,138,0,.3)}
+.err{color:var(--bad);font:600 13px var(--sans);min-height:18px;display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.err svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:#fff;color:var(--ok);padding:12px 18px;border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.14);font:700 14px var(--sans);display:flex;gap:8px;align-items:center;animation:bounce .5s ease-out;white-space:nowrap}
+.toast.bad{color:var(--bad)}
+@keyframes bounce{0%{transform:translate(-50%,20px) scale(.9);opacity:0}60%{transform:translate(-50%,-4px) scale(1.02);opacity:1}100%{transform:translate(-50%,0)}}
+.toast svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw2 .4s ease-out .1s forwards}
+.spin{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+p.note{color:var(--t2);font-size:14px;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+nav button{font-size:10.5px}
+.row.w2{flex-wrap:wrap}.row.w2>*{flex:1 1 calc(50% - 5px)}
+.btn.hb{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.ex .ci.out{color:var(--bad);background:#FDEEEE}
+.bubble{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-radius:20px 20px 20px 6px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.bubble svg{color:var(--acc);margin-top:1px}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.stp b{font:800 24px var(--sans);color:#fff;font-variant-numeric:tabular-nums}
+.hero .ib{background:rgba(255,255,255,.25);color:#fff;width:44px;height:44px}
+ul.tips{margin:8px 0 0;padding-left:18px;font-size:14px}ul.tips li{margin:8px 0}
+.lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;color:var(--acc)}.lock[hidden]{display:none}.lock>div{width:100%;max-width:340px;text-align:center}.lock svg.i{width:44px;height:44px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="vault" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><circle cx="12" cy="12" r="4"/><path d="M12 9v6M9 12h6"/></symbol>
+<symbol id="receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4.5M9 13h.01M15 13h.01M9.5 16.2h5"/></symbol><symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="USD" viewBox="0 0 24 24"><path d="M12 3v18M16 8c-1-1.6-2.4-2-4-2-2.2 0-4 1-4 2.8s1.8 2.4 4 2.9 4 1 4 2.9-1.8 2.9-4 2.9c-1.7 0-3.2-.6-4-2"/></symbol>
+<symbol id="EUR" viewBox="0 0 24 24"><path d="M18 6a7 7 0 1 0 0 12M5 10h9M5 14h9"/></symbol>
+<symbol id="CNY" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M12 12v9M7 14h10M7 17.5h10"/></symbol>
+<symbol id="GBP" viewBox="0 0 24 24"><path d="M17 6c-1-1.5-2.4-2-4-2-2.2 0-4 1.6-4 4v4M9 12H6M9 12v6c0 1.2-.8 2-2 2h12"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M5 3v7M8 3v7M11 3v7M5 10h6M8 10v11M17 3c-2 2-2 6 0 8v10"/></symbol>
+<symbol id="transport" viewBox="0 0 24 24"><path d="M4 16v-5l2-5h12l2 5v5zM7 16v3M17 16v3M4 11h16"/></symbol>
+<symbol id="health" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="leisure" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-2.9-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></symbol>
+<symbol id="other" viewBox="0 0 24 24"><path d="M5 12h.5M12 12h.5M19 12h.5" stroke-width="3"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <div class="top"><b>Мой кошелёк</b><div class="st" id="st"><i></i><span>Обновление</span></div></div>
+  <main id="main"></main>
+</div>
+<nav id="nav"></nav>
+<div class="lock" id="lock" hidden></div>
+<div class="mod" id="mod" hidden><div class="sheet" id="sheet"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ic=(n,c='')=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
+const CATS={food:'Еда',transport:'Транспорт',home:'Жильё',health:'Здоровье',leisure:'Досуг',other:'Другое'};
+const CICON={food:'food',transport:'transport',home:'home',health:'health',leisure:'leisure',other:'other'};
+const CUR=['USD','EUR','CNY','GBP'];
+const rub=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'});
+const R=n=>rub.format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=s=>s.split('-').reverse().join('.');
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{if(!KEY||!DATA.includes(k)){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return}const sn=JSON.stringify(v);Q=Q.then(async()=>{try{localStorage.setItem(k,await enc(JSON.parse(sn)))}catch(e){}})};
+let deposits=load('finance_deposits',[]),expenses=load('finance_expenses',[]),settings=load('finance_settings',{start:0}),savings=load('finance_savings',[]);
+let rates=load('finance_rates',null)||{t:Date.UTC(2026,11,12,9),v:{USD:82.7937,EUR:89.8726,CNY:12.3578,GBP:107.0688},prev:{}},online=false,loading=true,tab='overview';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let month=today().slice(0,7);
+const D=s=>Date.UTC(...s.split('-').map((v,i)=>i==1?v-1:+v));
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+function calc(d){
+  const total=Math.max(days(d.start,d.end),1),passed=Math.min(Math.max(days(d.start,today()),0),total);
+  const accrued=d.principal*(d.rate/100*passed/365),proj=d.principal*(1+d.rate/100*total/365);
+  const status=d.closed?'CLOSED':(today()>d.end?'OVERDUE':'ACTIVE');
+  return{total,passed,left:total-passed,accrued,proj,status,prog:passed/total*100};
+}
+
+const okd=v=>/^\d{4}-\d{2}-\d{2}$/.test(v),str=(v,n)=>String(v==null?'':v).slice(0,n),arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
+const SNAP={t:Date.UTC(2026,11,12,9),v:{USD:82.7937,EUR:89.8726,CNY:12.3578,GBP:107.0688},prev:{}};
+function clean(){
+  deposits=arr(deposits).filter(d=>okd(d.start)&&okd(d.end)&&d.principal>0&&d.rate>=0).map(d=>({id:+d.id||Date.now(),name:str(d.name,40),principal:+d.principal,rate:+d.rate,start:d.start,end:d.end,closed:!!d.closed}));
+  expenses=arr(expenses).filter(e=>okd(e.date)&&e.amount>0&&CATS[e.cat]).map(e=>({id:+e.id||Date.now(),date:e.date,amount:+e.amount,cat:e.cat,desc:str(e.desc,60)}));
+  savings=arr(savings).filter(x=>okd(x.date)&&Number.isFinite(+x.amount)&&+x.amount).map(x=>({id:+x.id||Date.now(),date:x.date,amount:+x.amount,source:str(x.source,40),note:str(x.note,60)}));
+  if(!settings||typeof settings!=='object')settings={};settings.start=Number(settings.start)>=0?Number(settings.start):0;
+  const q=settings.plan;settings.plan=q&&q.goal>0&&q.weekly>0?{goal:+q.goal,weekly:+q.weekly,weeks:Math.max(0,parseInt(q.weeks)||0),save:q.save>0?+q.save:undefined}:undefined;
+  if(rates&&!(rates.v&&typeof rates.v==='object'&&CUR.every(c=>Number.isFinite(+rates.v[c]))))rates=SNAP;
+}
+clean();
+/* CRYPTO + LOCK */
+const DATA=['finance_deposits','finance_expenses','finance_settings','finance_savings'];
+const snapAll=()=>({finance_deposits:deposits,finance_expenses:expenses,finance_settings:settings,finance_savings:savings});
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const b64=b=>{let t='';new Uint8Array(b).forEach(x=>t+=String.fromCharCode(x));return btoa(t)};
+const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const hp=async(pin,salt)=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin)));
+let KEY=null,Q=Promise.resolve(),fails=0,until=0;
+async function derive(pin,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(salt),iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(v){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(JSON.stringify(v)));return 'e1:'+b64(iv)+'.'+b64(ct)}
+async function dec(t){const[i,c]=t.slice(3).split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(i)},KEY,ub(c))))}
+async function loadAll(){
+  let bad=false;
+  const g=async(k,d)=>{let r=null;try{r=localStorage.getItem(k)}catch(e){}if(!r)return d;try{return r.startsWith('e1:')?await dec(r):JSON.parse(r)}catch(e){bad=true;try{localStorage.setItem('finance_bad_'+k,r)}catch(_){}return d}};
+  deposits=await g('finance_deposits',[]);expenses=await g('finance_expenses',[]);savings=await g('finance_savings',[]);settings=await g('finance_settings',{start:0});
+  clean();if(bad)setTimeout(()=>toast('Часть данных повреждена или изменена',1),300);
+}
+async function lockOn(pin){
+  await Q;const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+  KEY=await derive(pin,salt);
+  localStorage.setItem('finance_lock',JSON.stringify({v:2,s:salt,c:await enc('ok')}));
+  const m=snapAll();DATA.forEach(k=>save(k,m[k]));await Q;
+}
+async function setPin(){
+  const v=$('#np').value;if(!/^\d{4,8}$/.test(v))return toast('PIN: от 4 до 8 цифр',1);
+  try{await lockOn(v);paint();toast('PIN включён, данные зашифрованы')}catch(e){KEY=null;toast('Не удалось включить PIN',1)}
+}
+async function pinOff(){
+  await Q;KEY=null;const m=snapAll();DATA.forEach(k=>save(k,m[k]));
+  try{localStorage.removeItem('finance_lock')}catch(e){}paint();toast('PIN отключён, шифрование снято');
+}
+function showLock(){
+  $('#main').innerHTML='';$('#nav').innerHTML='';const L=$('#lock');L.hidden=false;
+  L.innerHTML=`<div>${ic('vault')}<h2 style="margin:10px 0 14px;color:var(--t1);font-size:20px;font-weight:800">Введите PIN-код</h2><input id="lp" type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="text-align:center;letter-spacing:.4em"><div class="err" id="er" style="justify-content:center;margin-top:10px"></div><button class="btn p w" data-a="unlock">Открыть</button></div>`;
+  $('#lp').focus();
+}
+async function unlock(){
+  const w=Math.ceil((until-Date.now())/1000);if(w>0)return err('Подождите '+w+' с');
+  const pin=$('#lp').value,lk=load('finance_lock',null);let ok=false,old=false;
+  try{
+    if(lk&&lk.v===2){KEY=await derive(pin,lk.s);ok=(await dec(lk.c))==='ok'}
+    else if(lk&&lk.h){ok=await hp(pin,lk.s)===lk.h;old=ok}
+  }catch(e){ok=false}
+  if(!ok){KEY=null;fails++;if(fails>=3)until=Date.now()+Math.min((fails-2)*15,300)*1000;err('Неверный PIN-код');$('#lp').value='';return}
+  fails=0;await loadAll();if(old)await lockOn(pin);
+  $('#lock').hidden=true;$('#lock').innerHTML='';paint();refresh();
+}
+function pinBlock(){
+  const on=!!load('finance_lock',null);
+  return `<div class="panel"><div class="lb">Защита PIN-кодом и шифрование</div>${on?`<p class="note">PIN включён: данные в браузере зашифрованы (AES-256-GCM), а любое их изменение вручную обнаруживается.</p><div class="row" style="margin-top:12px"><button class="btn" data-a="lockn">Заблокировать</button><button class="btn d" data-a="pinoff">Отключить</button></div>`:`<label style="margin-top:10px">Новый PIN-код (4–8 цифр)<input id="np" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><button class="btn w" data-a="pinon">${ic('check')}Включить PIN и шифрование</button>`}<p class="note">Лучше выбрать 8 цифр. Если забудете PIN, данные восстановить нельзя.</p></div>`;
+}
+/* RATES */
+async function getXml(){
+  const u='https://www.cbr.ru/scripts/XML_daily.asp';
+  try{const r=await fetch(u);if(r.ok)return await r.text()}catch(e){}
+  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
+  if(!r.ok)throw 0;return await r.text();
+}
+async function refresh(){
+  loading=true;paint();
+  try{
+    const doc=new DOMParser().parseFromString(await getXml(),'text/xml');
+    const out={t:Date.now(),v:{},prev:rates?rates.v:{}};
+    doc.querySelectorAll('Valute').forEach(n=>{
+      const c=n.querySelector('CharCode').textContent;
+      if(CUR.includes(c))out.v[c]=parseFloat(n.querySelector('Value').textContent.replace(',','.'))/parseFloat(n.querySelector('Nominal').textContent);
+    });
+    if(!Object.keys(out.v).length)throw 0;
+    rates=out;save('finance_rates',rates);online=true;
+  }catch(e){online=false}
+  loading=false;paint();
+}
+/* VIEWS */
+function stat(){
+  const el=$('#st');
+  el.className='st'+(online?'':' off');
+  el.innerHTML=loading?`${ic('refresh','spin')}<span>Обновление</span>`:`<i></i><span>${online?'Курсы онлайн':'Курсы офлайн'}</span>`;
+}
+function sums(){
+  const acc=deposits.reduce((s,d)=>s+calc(d).accrued,0);
+  const act=deposits.filter(d=>calc(d).status!=='CLOSED').reduce((s,d)=>s+d.principal+calc(d).accrued,0);
+  const spent=expenses.reduce((s,e)=>s+e.amount,0);
+  const mspent=expenses.filter(e=>e.date.startsWith(today().slice(0,7))).reduce((s,e)=>s+e.amount,0);
+  const sv=savings.reduce((s,x)=>s+x.amount,0);return{bal:(settings.start||0)+sv+acc-spent,act,mspent,sv};
+}
+function chart(){
+  const ms=[];let [y,m]=today().slice(0,7).split('-').map(Number);
+  for(let i=0;i<6;i++){ms.unshift(`${y}-${String(m).padStart(2,'0')}`);m--;if(!m){m=12;y--}}
+  const v=ms.map(k=>expenses.filter(e=>e.date.startsWith(k)).reduce((s,e)=>s+e.amount,0)),mx=Math.max(...v,1);
+  return `<svg viewBox="0 0 240 90" width="100%" style="margin-top:10px">${v.map((x,i)=>{const h=Math.max(x/mx*60,x?2:1);return `<rect rx="7" x="${i*40+8}" y="${70-h}" width="24" height="${h}" fill="${x?'#FF8A00':'#FFF4E8'}"/><text x="${i*40+20}" y="84" fill="#B4B4BC" font-size="8" font-family="sans-serif" text-anchor="middle">${ms[i].slice(5)}</text>`}).join('')}</svg>`;
+}
+function vOverview(){
+  const s=sums();
+  const tk=CUR.map(c=>{
+    const r=rates&&rates.v[c],p=rates&&rates.prev&&rates.prev[c];
+    const dir=r&&p?(r>p?'up':r<p?'dn':''):'';
+    return `<div class="tk"><svg class="i g" style="width:26px;height:26px"><use href="#${c}"/></svg><div><div class="c">${c}</div><div class="r">${r?r.toFixed(4):'-.----'}</div></div>${dir?`<svg class="i ar ${dir}"><use href="#${dir==='up'?'up':'down'}"/></svg>`:''}</div>`;
+  }).join('');
+  return `<div class="panel hero"><div class="lb">Общий баланс</div><div class="big">${R(s.bal)}</div></div>
+  <div class="row w2"><div class="panel"><div class="lb">Накопления</div><div class="num">${R(s.sv)}</div></div><div class="panel"><div class="lb">Активные вклады</div><div class="num">${R(s.act)}</div></div>
+  <div class="panel"><div class="lb">Итог месяца</div><div class="num ${s.mspent?'dn':''}">${ic(s.mspent?'down':'up')} ${R(-s.mspent)}</div></div></div>
+  <div class="panel"><div class="lb">Курсы ЦБ РФ, ₽${rates?' / '+new Date(rates.t).toLocaleDateString('ru-RU'):''}</div><div class="tick">${tk}</div></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn p" data-a="newdep">${ic('plus')}Новый вклад</button><button class="btn" data-a="newexp">${ic('plus')}Добавить расход</button></div>
+  <div class="panel"><div class="lb">Расходы за 6 месяцев</div>${chart()}</div>`;
+}
+function vDeposits(){
+  const C=2*Math.PI*27;
+  const cards=deposits.map(d=>{
+    const c=calc(d),cls=c.status==='OVERDUE'?'od':c.status==='CLOSED'?'cl':'';
+    return `<div class="panel"><div class="vh"><svg class="ring ${cls}" viewBox="0 0 64 64" style="--c:${C};--o:${C*(1-c.prog/100)}"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" cx="32" cy="32" r="27"/><text x="32" y="37">${Math.round(c.prog)}</text></svg>
+    <div style="min-width:0"><div class="vn">${esc(d.name)}<span class="tag ${c.status}">${{ACTIVE:'Активен',OVERDUE:'Просрочен',CLOSED:'Закрыт'}[c.status]}</span></div><div class="mono" style="color:var(--t2);font-size:12px;margin-top:4px">${fd(d.start)} &gt; ${fd(d.end)}</div></div></div>
+    <div class="kv"><div><span>Сумма</span><b>${R(d.principal)}</b></div><div><span>Ставка</span><b>${d.rate}%</b></div><div><span>Начислено</span><b class="up">${R(c.accrued)}</b></div><div><span>Итого к концу срока</span><b style="color:var(--acc)">${R(c.proj)}</b></div><div><span>Прошло дней</span><b>${c.passed} / ${c.total}</b></div><div><span>Осталось дней</span><b>${c.left}</b></div></div>
+    <div class="acts" data-id="${d.id}">${c.status==='CLOSED'?'':`<button class="ib k" data-a="close" data-id="${d.id}" aria-label="Закрыть вклад">${ic('check')}</button>`}${confirmId===d.id?`<span class="lb" style="color:var(--bad)">Удалить?</span><button class="ib k" data-a="yes" data-id="${d.id}" aria-label="Подтвердить">${ic('check')}</button><button class="ib" data-a="no" aria-label="Отмена">${ic('close')}</button>`:`<button class="ib" data-a="del" data-id="${d.id}" aria-label="Удалить вклад">${ic('trash')}</button>`}</div></div>`;
+  }).join('');
+  return savBlock()+`<h2 style="margin:6px 2px 10px">Вклады</h2><button class="btn p w" style="margin-bottom:12px" data-a="newdep">${ic('plus')}Новый вклад</button>${cards||'<div class="empty">Вкладов пока нет. Добавьте первый, чтобы отслеживать проценты.</div>'}`;
+}
+let confirmId=null;
+function vExpenses(){
+  const list=expenses.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  const tot=list.reduce((s,e)=>s+e.amount,0),by={};
+  list.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);
+  const bars=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><div class="h"><span>${ic(CICON[k])}${CATS[k]}</span><b>${R(v)}</b></div><div class="t"><i style="--w:${v/tot*100}%"></i></div></div>`).join('');
+  const rows=list.map(e=>`<div class="ex"><span class="ci">${ic(CICON[e.cat])}</span><div class="m"><div>${esc(e.desc||CATS[e.cat])}</div><small>${fd(e.date)}</small></div><div class="a">${R(e.amount)}</div><button class="ib" data-a="delexp" data-id="${e.id}" aria-label="Удалить расход">${ic('trash')}</button></div>`).join('');
+  return `<div class="ms"><button class="ib" data-a="pm" aria-label="Предыдущий месяц">${ic('down','')}</button><b>${month.split('-').reverse().join('.')}</b><button class="ib" data-a="nm" aria-label="Следующий месяц">${ic('up')}</button></div>
+  <div class="panel hero"><div class="lb">Итого за месяц</div><div class="big" style="font-size:26px">${R(tot)}</div>${bars}</div>
+  <button class="btn p w" style="margin-bottom:12px" data-a="newexp">${ic('plus')}Добавить расход</button>
+  <div class="panel">${rows||'<div class="empty">В этом месяце расходов нет.</div>'}</div>`;
+}
+function vSettings(){
+  return pinBlock()+`<div class="panel"><label>Начальный баланс, ₽<input id="sb" type="number" inputmode="decimal" min="0" step="0.01" value="${settings.start||0}"></label><button class="btn w" data-a="savesb">${ic('check')}Сохранить баланс</button></div>
+  <div class="panel"><div class="lb">Локальное хранилище</div><p class="note">Все данные хранятся только в этом браузере (localStorage) и никуда не отправляются. Очистка данных сайта удалит их.</p></div>
+  <button class="btn d w" data-a="reset">${ic('warn')}Сбросить все данные</button>`;
+}
+function paint(){
+  const v={overview:vOverview,deposits:vDeposits,expenses:vExpenses,settings:vSettings,assistant:vAssistant}[tab];
+  $('#main').innerHTML=v();stat();
+  const N=[['overview','home','Главная'],['deposits','vault','Копилка'],['expenses','receipt','Расходы'],['assistant','bot','Ассистент'],['settings','gear','Настройки']];
+  $('#nav').innerHTML=N.map(n=>`<button data-t="${n[0]}" class="${tab===n[0]?'on':''}">${ic(n[1])}${n[2]}</button>`).join('');
+}
+/* MODALS */
+function open(html){$('#sheet').innerHTML=html;$('#mod').hidden=false;const f=$('#sheet input');f&&f.focus()}
+function shut(){$('#mod').hidden=true}
+function toast(t,bad){const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.innerHTML=`<svg class="i"><use href="#${bad?'close':'check'}"/></svg>${t}`;document.body.append(e);setTimeout(()=>e.remove(),1800)}
+const head=t=>`<h2>${t}<button class="ib" data-a="shut" aria-label="Закрыть">${ic('close')}</button></h2>`;
+function depModal(){
+  open(`${head('Новый вклад')}<label>Название<input id="f1" maxlength="40" autocomplete="off"></label><div class="row"><label>Сумма, ₽<input id="f2" type="number" inputmode="decimal" min="0" step="0.01"></label><label>Ставка, % годовых<input id="f3" type="number" inputmode="decimal" min="0" step="0.01"></label></div><div class="row"><label>Начало<input id="f4" type="date" value="${today()}"></label><label>Конец<input id="f5" type="date"></label></div><div class="err" id="er"></div><button class="btn p w" data-a="subdep">${ic('check')}Создать вклад</button>`);
+}
+function expModal(){
+  open(`${head('Добавить расход')}<div class="row"><label>Дата<input id="f1" type="date" value="${today()}"></label><label>Сумма, ₽<input id="f2" type="number" inputmode="decimal" min="0" step="0.01"></label></div><label>Категория<select id="f3">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><div class="lb" id="cp" style="display:flex;gap:8px;align-items:center;color:var(--acc);margin:-2px 0 12px;font-weight:700">${ic('food')}<span>Еда</span></div><label>Описание<input id="f4" maxlength="60" autocomplete="off"></label><div class="err" id="er"></div><button class="btn p w" data-a="subexp">${ic('check')}Добавить расход</button>`);
+  $('#f3').onchange=e=>{$('#cp').innerHTML=ic(CICON[e.target.value])+'<span>'+CATS[e.target.value]+'</span>'};
+}
+function confirmReset(){open(`${head('Подтверждение сброса')}<p class="note" style="margin:0 0 14px;color:var(--t1)">Будут удалены все вклады, расходы и настройки. Это действие нельзя отменить.</p><div class="row"><button class="btn" data-a="shut">${ic('close')}Отмена</button><button class="btn d" data-a="doreset">${ic('trash')}Стереть всё</button></div>`)}
+const err=m=>{$('#er').innerHTML=ic('warn')+m};
+
+const SRC=['Зарплата','Подработка','Подарок','Продажа вещей','Возврат долга','Другое'],WD=['Покупка','Срочные нужды','Перевод во вклад','Другое'];
+let sgn=1;
+function savBlock(){
+  const sv=savings.reduce((s,x)=>s+x.amount,0);
+  const list=savings.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,30).map(x=>`<div class="ex"><span class="ci ${x.amount<0?'out':''}">${ic(x.amount<0?'down':'up')}</span><div class="m"><div>${esc(x.source)}${x.note?' · '+esc(x.note):''}</div><small>${fd(x.date)}</small></div><div class="a ${x.amount<0?'dn':'up'}">${x.amount<0?'':'+'}${R(x.amount)}</div><button class="ib" data-a="delsav" data-id="${x.id}" aria-label="Удалить">${ic('trash')}</button></div>`).join('');
+  return `<div class="panel hero"><div class="lb">Накопления без вкладов</div><div class="big">${R(sv)}</div><div class="row" style="margin-top:14px"><button class="btn hb" data-a="sav+">${ic('plus')}Пополнить</button><button class="btn hb" data-a="sav-">${ic('minus')}Снять</button></div></div><div class="panel">${list||'<div class="empty">Операций пока нет. Пополните накопления и укажите, откуда деньги.</div>'}</div>`;
+}
+function savModal(g){
+  sgn=g;const L=g>0?SRC:WD;
+  open(`${head(g>0?'Пополнить накопления':'Снять с накоплений')}<label>Сумма, ₽<input id="f1" type="number" inputmode="decimal" min="0" step="0.01"></label><label>${g>0?'Откуда деньги':'На что'}<select id="f2">${L.map(x=>`<option>${x}</option>`).join('')}</select></label><label>Дата<input id="f3" type="date" value="${today()}"></label><label>Комментарий<input id="f4" maxlength="60" autocomplete="off"></label><div class="err" id="er"></div><button class="btn p w" data-a="subsav">${ic('check')}Сохранить</button>`);
+}
+function haveNow(){return savings.reduce((s,x)=>s+x.amount,0)+deposits.filter(d=>!d.closed).reduce((s,d)=>s+d.principal,0)}
+function vAssistant(){
+  const p=settings.plan||{};
+  const form=`<div class="bubble">${ic('bot')}<span>Привет! Скажите, сколько нужно накопить и сколько вы в среднем получаете в неделю, а я посчитаю, сколько откладывать.</span></div><div class="panel"><label>Сколько нужно накопить, ₽<input id="pg" type="number" inputmode="decimal" min="0" value="${p.goal||''}"></label><label>Средний доход в неделю, ₽<input id="pw" type="number" inputmode="decimal" min="0" value="${p.weekly||''}"></label><label>Срок в неделях (необязательно)<input id="pk" type="number" inputmode="numeric" min="0" value="${p.weeks||''}"></label><div class="err" id="er"></div><button class="btn p w" data-a="plan">${ic('check')}Рассчитать план</button></div>`;
+  if(!p.goal||!p.weekly)return form;
+  const have=haveNow(),rest=Math.max(p.goal-have,0);
+  if(!rest)return form+`<div class="bubble">${ic('bot')}<span>Цель уже достигнута: у вас накоплено ${R(have)}.</span></div>`;
+  const def=Math.max(100,Math.round((p.weeks>0?rest/p.weeks:p.weekly*.2)/100)*100);
+  const save=Math.min(p.save||def,p.weekly),at=v=>Math.ceil(rest/v),wk=at(save),pct=Math.round(save/p.weekly*100);
+  const st=Math.max(100,Math.round(p.weekly*.05/100)*100),end=new Date(Date.now()+wk*7*864e5).toLocaleDateString('ru-RU');
+  let msg=`Откладывайте около ${R(save)} в неделю (${pct}% дохода). Цель будет достигнута примерно через ${wk} нед., к ${end}.`;
+  if(p.weeks>0&&wk>p.weeks)msg+=rest/p.weeks>p.weekly?` Уложиться в ${p.weeks} нед. не получится даже при откладывании всего дохода: минимум ${at(p.weekly)} нед.`:` Чтобы уложиться в ${p.weeks} нед., нужно ${R(Math.ceil(rest/p.weeks))} в неделю.`;
+  if(pct>50)msg+=' Это больше половины дохода, план будет тяжёлым.';
+  const tips=[],gain=n=>wk-n,s2=Math.min(save+Math.round(p.weekly*.1/100)*100,p.weekly);
+  if(s2>save&&gain(at(s2))>0)tips.push(`Добавьте ещё ${R(s2-save)} в неделю: цель придёт на ${gain(at(s2))} нед. раньше.`);
+  const since=new Date(Date.now()-28*864e5).toISOString().slice(0,10),by={};
+  expenses.filter(e=>e.date>=since).forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  if(top){const cut=top[1]/4*.2;if(cut>0&&gain(at(save+cut))>0)tips.push(`Больше всего вы тратите на «${CATS[top[0]]}». Сократите это на 20% (около ${R(cut)} в неделю) и сэкономите ${gain(at(save+cut))} нед.`)}
+  if(gain(at(save+1000))>0)tips.push(`Подработка на ${R(1000)} в неделю ускорит цель на ${gain(at(save+1000))} нед.`);
+  const rt=deposits.length?deposits[0].rate:15,gi=(have+rest/2)*rt/100*wk/52,w3=wk-Math.ceil(Math.max(rest-gi,0)/save);
+  if(w3>0)tips.push(`Держите накопления на вкладе под ${rt}%: проценты за срок составят около ${R(gi)}, это на ${w3} нед. быстрее.`);
+  tips.push('Откладывайте деньги в день получения, до любых трат: так план выполняется надёжнее.');
+  return form+`<div class="panel hero"><div class="lb">Откладывать в неделю</div><div class="stp"><button class="ib" data-a="sv-" data-s="${save}" data-st="${st}" aria-label="Меньше">${ic('minus')}</button><b>${R(save)}</b><button class="ib" data-a="sv+" data-s="${save}" data-st="${st}" aria-label="Больше">${ic('plus')}</button></div><div class="lb">Накоплено: ${R(have)} · осталось: ${R(rest)}</div></div><div class="bubble">${ic('bot')}<span>${msg}</span></div><div class="panel"><div class="lb">Как накопить быстрее</div><ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+}
+/* ACTIONS */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;confirmId=null;paint();scrollTo(0,0);return}
+  const b=e.target.closest('[data-a]');
+  if(!b){if(e.target.id==='mod')shut();return}
+  const a=b.dataset.a,id=+b.dataset.id;
+  if(a==='shut')shut();
+  else if(a==='newdep')depModal();
+  else if(a==='newexp')expModal();
+  else if(a==='subdep'){
+    const name=$('#f1').value.trim(),p=parseFloat($('#f2').value),r=parseFloat($('#f3').value),s=$('#f4').value,en=$('#f5').value;
+    if(!name)return err('Введите название');
+    if(!(p>0))return err('Сумма должна быть больше нуля');
+    if(!(r>=0))return err('Введите корректную ставку');
+    if(!s||!en)return err('Укажите даты начала и конца');
+    if(en<=s)return err('Конец должен быть позже начала');
+    deposits.push({id:Date.now(),name,principal:p,rate:r,start:s,end:en,closed:false});save('finance_deposits',deposits);shut();paint();toast('Вклад создан');
+  }
+  else if(a==='subexp'){
+    const date=$('#f1').value,amt=parseFloat($('#f2').value);
+    if(!date)return err('Укажите дату');
+    if(!(amt>0))return err('Сумма должна быть больше нуля');
+    expenses.push({id:Date.now(),date,amount:amt,cat:$('#f3').value,desc:$('#f4').value.trim()});save('finance_expenses',expenses);month=date.slice(0,7);shut();paint();toast('Расход добавлен');
+  }
+  else if(a==='sav+')savModal(1);
+  else if(a==='sav-')savModal(-1);
+  else if(a==='subsav'){
+    const am=parseFloat($('#f1').value),dt=$('#f3').value,sv=savings.reduce((s,x)=>s+x.amount,0);
+    if(!(am>0))return err('Сумма должна быть больше нуля');
+    if(!dt)return err('Укажите дату');
+    if(sgn<0&&am>sv)return err('В накоплениях нет столько денег');
+    savings.push({id:Date.now(),date:dt,amount:sgn*am,source:$('#f2').value,note:$('#f4').value.trim()});save('finance_savings',savings);shut();paint();toast(sgn>0?'Накопления пополнены':'Деньги сняты');
+  }
+  else if(a==='delsav'){savings=savings.filter(x=>x.id!==id);save('finance_savings',savings);paint()}
+  else if(a==='plan'){
+    const g=parseFloat($('#pg').value),w=parseFloat($('#pw').value),k=parseInt($('#pk').value)||0;
+    if(!(g>0)||!(w>0))return err('Укажите сумму и доход в неделю');
+    settings.plan={goal:g,weekly:w,weeks:k};save('finance_settings',settings);paint();
+  }
+  else if(a==='sv+'||a==='sv-'){settings.plan.save=Math.max(100,Math.min(+b.dataset.s+(a==='sv+'?1:-1)*+b.dataset.st,settings.plan.weekly));save('finance_settings',settings);paint()}
+  else if(a==='unlock')unlock();
+  else if(a==='pinon')setPin();
+  else if(a==='pinoff')pinOff();
+  else if(a==='lockn')showLock();
+  else if(a==='del'){confirmId=id;paint()}
+  else if(a==='no'){confirmId=null;paint()}
+  else if(a==='yes'){deposits=deposits.filter(d=>d.id!==id);confirmId=null;save('finance_deposits',deposits);paint();toast('Вклад удалён')}
+  else if(a==='close'){const d=deposits.find(d=>d.id===id);if(d)d.closed=true;save('finance_deposits',deposits);paint()}
+  else if(a==='delexp'){expenses=expenses.filter(x=>x.id!==id);save('finance_expenses',expenses);paint()}
+  else if(a==='pm'||a==='nm'){let[y,m]=month.split('-').map(Number);m+=a==='pm'?-1:1;if(m<1){m=12;y--}if(m>12){m=1;y++}month=`${y}-${String(m).padStart(2,'0')}`;paint()}
+  else if(a==='savesb'){const v=parseFloat($('#sb').value);if(!(v>=0))return toast('Неверная сумма',1);settings.start=v;save('finance_settings',settings);toast('Баланс сохранён')}
+  else if(a==='reset')confirmReset();
+  else if(a==='doreset'){deposits=[];expenses=[];savings=[];settings={start:0};['finance_deposits','finance_expenses','finance_settings','finance_savings'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});shut();paint();toast('Все данные удалены')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.key==='Enter'&&e.target.id==='lp')unlock()});
+if(load('finance_lock',null))showLock();else{paint();refresh()}
+</script>
+</body>
+</html>
